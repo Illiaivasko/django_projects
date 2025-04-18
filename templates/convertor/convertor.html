@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Конвертер одиниць</title>
+</head>
+<body>
+    <h1>Конвертер одиниць</h1>
+    <form method="post">
+        {% csrf_token %}
+        <input type="number" name="value" step="0.01" required placeholder="Введіть число">
+
+        <select name="unit_type">
+            <option value="km_to_miles">Кілометри → Милі</option>
+            <option value="miles_to_km">Милі → Кілометри</option>
+            <option value="kg_to_pounds">Кілограми → Фунти</option>
+            <option value="pounds_to_kg">Фунти → Кілограми</option>
+            <option value="c_to_f">°C → °F</option>
+            <option value="f_to_c">°F → °C</option>
+        </select>
+
+        <button type="submit">Конвертувати</button>
+    </form>
+
+    {% if res %}
+        <h2>Результат: {{ res|floatformat:2 }}</h2>
+    {% endif %}
+</body>
+</html>
