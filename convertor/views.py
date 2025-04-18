@@ -1,18 +1,35 @@
 from django.db.models.expressions import result
 from django.shortcuts import render
+import random
+import string
 
 def calculator(request):
-    result = None
-    if request.method == 'POST':
-        math  = {'add': '+', 'subtract': '-', 'multiply': '*', 'divide': '/'}
-        try:
-            operation = str(request.POST['operation'])#використовує просту взамодію з словником повертає помилку KeyError якщо не має такого ключа проста взаємодія з словником
-            num1 = float(request.POST.get('fraction1',0))#використовує мелод словника .get повертає None  використовується коли поле не обов'якове
-            num2 = float(request.POST.get('fraction2',0))
-            result = eval(f'{num1} {math[operation]} {num2}')
-        except ValueError and KeyError:
-            pass
-    return render(request,'convertor/convertor.html',{'result':result})
+    if request.method == "POST":
+        length = int(request.POST.get('length'))
+        use_lower = request.POST.get('use_lower')
+        use_upper = request.POST.get('uppercase')
+        use_digits = request.POST.get('digits')
+        use_special = request.POST.get('special')
+
+        if length < 8 or length > 64:
+            length = 12
+
+        if not any([use_lower, use_upper, use_digits, use_special]):
+            use_lower = use_upper = use_digits = True
+
+        chars = ''
+        if use_lower:
+            chars += string.ascii_lowercase
+        if use_upper:
+            chars += string.ascii_uppercase
+        if use_digits:
+            chars += string.digits
+        if use_special:
+            chars += '!@#$%^&*()'
+
+        password = ''.join(random.choice(chars) for _ in range(length))
+        return render(request, 'convertor/convertor.html', {'password': password})
+    return render(request,'convertor/convertor.html')
 
 
 
