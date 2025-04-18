@@ -16,8 +16,8 @@ Including another URLconf
 """
 # from django.contrib import admin
 from django.urls import path
-from convertor.views import convertor_gef
+from convertor.views import calculator
 app_name = 'convertor'
 urlpatterns = [
-    path('',convertor_gef,name='convertor_gef'),
+    path('',calculator,name='calculator'),
 ]
