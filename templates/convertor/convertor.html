@@ -1,42 +1,28 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Генератор паролів</title>
+    <title>Калькулятор</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
-        .form-group { margin-bottom: 15px; }
-        .result { margin-top: 20px; padding: 15px; background: #f5f5f5; border-radius: 5px; }
-        code { font-size: 1.2em; color: #d63384; }
-        button { padding: 10px 15px; background: #4CAF50; color: white; border: none; cursor: pointer; }
-        button:hover { background: #45a049; }
+        .correct { color: green; }
+        .incorrect { color: red; }
     </style>
 </head>
 <body>
-    <h1>Генератор паролів</h1>
+    <h1>Математична капча</h1>
+
     <form method="POST">
         {% csrf_token %}
-        <div class="form-group">
-            <label>Довжина (8-64):</label>
-            <input type="number" name="length" min="8" max="64" value="12" required>
-        </div>
-
-        <div class="form-group">
-            <label>Параметри:</label>
-            <div><input type="checkbox" name="lowercase" checked> Малі літери (a-z)</div>
-            <div><input type="checkbox" name="uppercase" checked> Великі літери (A-Z)</div>
-            <div><input type="checkbox" name="digits" checked> Цифри (0-9)</div>
-            <div><input type="checkbox" name="special"> Спецсимволи (!@#$%^&*)</div>
-        </div>
-
-        <button type="submit">Згенерувати пароль</button>
+        <p>Скільки буде {{ num1 }} + {{ num2 }}?</p>
+        <input type="hidden" name="num1" value="{{ num1 }}">
+        <input type="hidden" name="num2" value="{{ num2 }}">
+        <input type="number" name="user_answer" required>
+        <button type="submit">Перевірити</button>
     </form>
 
-    {% if password %}
-    <div class="result">
-        <h2>Ваш пароль:</h2>
-        <code>{{ password }}</code>
-        <p><small>Скопіюйте його і збережіть у надійному місці</small></p>
-    </div>
+    {% if message %}
+    <p class="{% if is_correct %}correct{% else %}incorrect{% endif %}">
+        {{ message }}
+    </p>
     {% endif %}
 </body>
 </html>
